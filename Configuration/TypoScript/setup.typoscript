@@ -5,7 +5,29 @@ lib.contentElement.settings.media.popup {
 	#height >
 	#width >
 	directImageLink = 1
-	linkParams.ATagParams.dataWrap = class="skjsonlylightbox" data-title="{file:current:title}" data-description="{file:current:description}" data-gallery="lightbox-{file:current:uid_foreign}"
+	linkParams.ATagParams {
+		dataWrap >
+		cObject = COA
+		cObject {
+			10 = TEXT
+			10.value = class="skjsonlylightbox"
+
+			20 = TEXT
+			20.data = file:current:title
+			20.htmlSpecialChars = 1
+			20.noTrimWrap = | data-title="|"|
+
+			30 = TEXT
+			30.data = file:current:description
+			30.htmlSpecialChars = 1
+			30.noTrimWrap = | data-description="|"|
+
+			40 = TEXT
+			40.data = file:current:uid_foreign
+			40.intval = 1
+			40.noTrimWrap = | data-gallery="lightbox-|"|
+		}
+	}
 }
 
 
@@ -30,5 +52,21 @@ page.includeJSFooter {
 
 page.jsFooterInline.1957 = COA
 page.jsFooterInline.1957.wrap (
-    var skjsonlylightbox = GLightbox({selector: '.skjsonlylightbox',touchNavigation: true,loop: true});
+    // GLightbox's mobile shortening decodes text before inserting it as HTML.
+    // GLightbox accepts HTML as captions. We do not want this
+    var skjsonlylightbox = GLightbox({selector: '.skjsonlylightbox',touchNavigation: true,loop: true,moreLength: 0});
+    var skjsonlylightboxEscapedCaptions = new WeakSet();
+    skjsonlylightbox.on('slide_before_load', function (data) {
+        if (skjsonlylightboxEscapedCaptions.has(data.slideConfig)) {
+            return;
+        }
+        var element = document.createElement('span');
+        ['title', 'description'].forEach(function (field) {
+            var value = data.trigger && data.trigger.dataset[field] !== undefined
+                ? data.trigger.dataset[field] : data.slideConfig[field];
+            element.textContent = value == null ? '' : String(value);
+            data.slideConfig[field] = element.innerHTML;
+        });
+        skjsonlylightboxEscapedCaptions.add(data.slideConfig);
+    });
 )

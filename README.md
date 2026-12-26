@@ -4,6 +4,9 @@ This is a TYPO3 extension that adds a pure Javascript lightbox for the "click to
 
 Internally it uses the [GLightbox](https://biati-digital.github.io/glightbox/) lightbox implementation.
 
+Version 0.6.2: Properly escape titles and descriptions in HTML tags. Do not allow HTML in GLightbox descriptions. Image titles and descriptions are displayed as plain text in the lightbox. Descriptions
+are shown in full on mobile devices rather than shortened.
+
 
 ## Installation
 Activate the extension and add it's static template to your main template record. Make sure fluid_styled_content is installed.
