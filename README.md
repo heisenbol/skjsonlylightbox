@@ -1,5 +1,12 @@
 # skjsonlylightbox
 
+[![Latest Stable Version](https://img.shields.io/packagist/v/skaras/skjsonlylightbox.svg)](https://packagist.org/packages/skaras/skjsonlylightbox)
+[![TYPO3 14](https://img.shields.io/badge/TYPO3-14-orange.svg)](https://get.typo3.org/version/14)
+[![TYPO3 13](https://img.shields.io/badge/TYPO3-13-orange.svg)](https://get.typo3.org/version/13)
+[![TYPO3 12](https://img.shields.io/badge/TYPO3-12-orange.svg)](https://get.typo3.org/version/12)
+[![Total Downloads](https://img.shields.io/packagist/dt/skaras/skjsonlylightbox.svg)](https://packagist.org/packages/skaras/skjsonlylightbox)
+[![Monthly Downloads](https://img.shields.io/packagist/dm/skaras/skjsonlylightbox.svg)](https://packagist.org/packages/skaras/skjsonlylightbox)
+
 This is a TYPO3 extension that adds a pure Javascript lightbox for the "click to enlarge" option of content elements *text with image* and the media of tx_news. Needs fluid_styled_content as prerequisite.
 
 Internally it uses the [GLightbox](https://biati-digital.github.io/glightbox/) lightbox implementation.
