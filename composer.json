@@ -1,7 +1,7 @@
 {
   "name": "skaras/skjsonlylightbox",
   "type": "typo3-cms-extension",
-  "description": "TYPO3 extension providing the pure Javascript GLightbox for text with image and tx_news.",
+  "description": "JS only Lightbox GLightbox - TYPO3 extension providing the pure Javascript GLightbox for text with image and tx_news.",
   "license": "GPL-2.0-or-later",
   "require": {
     "typo3/cms-core": "^12.4 || ^13.0 || ^14.0",
@@ -19,7 +19,8 @@
   },
   "extra": {
     "typo3/cms": {
-      "extension-key": "skjsonlylightbox"
+      "extension-key": "skjsonlylightbox",
+      "version": "0.6.3"
     }
   }
 }
