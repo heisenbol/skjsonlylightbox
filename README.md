@@ -9,11 +9,24 @@ are shown in full on mobile devices rather than shortened.
 
 
 ## Installation
-Activate the extension and add it's static template to your main template record. Make sure fluid_styled_content is installed.
+Install and activate the extension. It requires TYPO3 12.4 through 14.x and
+`fluid_styled_content`.
 
-**If you want to use it also for tx_news, make sure to add the static template *after* the tx_news template.**
+Choose one way to include its configuration:
+
+- **Site sets (TYPO3 13.1+):** Add `skaras/skjsonlylightbox` to the site's
+  dependencies in Site Management > Sites or `config/sites/<site>/config.yaml`.
+  The set automatically includes `typo3/fluid-styled-content`.
+- **Static templates:** Include Fluid Styled Content and then **JS only Lightbox -
+  Main TypoScript** in the main template record.
+
+To use the lightbox with tx_news, load its TypoScript before this extension's
+site set or static template. When mixing site sets with a TypoScript template,
+uncheck the template's **Clear** flags for constants and setup so the site-set
+configuration is not discarded.
 
 ## Configuration
-The only available configuration option is to disable the lightbox for tx_news. Add the following constant 
+The only available configuration option is to disable the lightbox for tx_news.
+Add the following TypoScript constant after the extension's configuration:
 `plugin.skjsonlylightbox.usefortxnews = 0`
 

@@ -8,11 +8,11 @@ $EM_CONF[$_EXTKEY] = array(
   'state' => 'stable',
   'uploadfolder' => false,
   'createDirs' => '',
-  'version' => '0.6.2',
+  'version' => '0.6.3',
   'constraints' => [
     'depends' => [
-        'typo3' => '12.4.0-14.4.99',
-        'fluid_styled_content' => '12.4.0-14.4.99'
+        'typo3' => '12.4.0-14.99.99',
+        'fluid_styled_content' => '12.4.0-14.99.99'
     ],
     'conflicts' => [],
     'suggests' => []
